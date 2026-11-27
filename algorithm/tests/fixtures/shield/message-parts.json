@@ -1,0 +1,56 @@
+[
+  {
+    "name": "path",
+    "offset": 0,
+    "length": 20,
+    "value": "/api/sns/v6/homefeed"
+  },
+  {
+    "name": "encoded_query",
+    "offset": 20,
+    "length": 2211,
+    "value": "oid=homefeed_recommend&cursor_score=&geo=eyJsYXRpdHVkZSI6MC4wMDAwMDAsImxvbmdpdHVkZSI6MC4wMDAwMDB9%0A&trace_id=d016f651-df9a-337b-ac90-00212936d542&note_index=0&real_note_index=0&refresh_type=1&last_refresh_type=3&client_volume=0.00&known_signal=%7B%22session_id%22%3A%22261bc39e4cfc4fdbb1d3f0a7b5379c1d-000%22%2C%22hp_con%22%3A0%2C%22hp_type%22%3A0%2C%22m_active%22%3A0%2C%22device_level%22%3A4%2C%22device_model%22%3A%22Pixel%204%22%2C%22nqe_level%22%3A6%2C%22brightness%22%3A27%2C%22battery%22%3A98%2C%22power_save_mode%22%3Afalse%2C%22notification_enable%22%3Atrue%2C%22volume%22%3A0.0%2C%22i18n%22%3A%7B%22region%22%3A%22CN%22%2C%22timezone%22%3A%22Asia%2FShanghai%22%7D%2C%22req_interval_info%22%3A%7B%22req_id%22%3A%222h7hflr7s372ur5eldos0%22%2C%22req_ts%22%3A1795687950029%2C%22dwell_dur%22%3A47528%2C%22notes%22%3A%22%22%7D%2C%22search_query%22%3A%5B%7B%22timestamp%22%3A1795687956883100%2C%22word%22%3A%22gta6%22%7D%5D%2C%22s_code%22%3A1%2C%22i28d%22%3A1%2C%22fin%22%3A0%2C%22fcn%22%3A0%2C%22fvin%22%3A0%2C%22fvcn%22%3A0%2C%22scnt%22%3A0%2C%22h_status%22%3A%7B%22h_ac%22%3A%22S%22%2C%22con%22%3A1.0%2C%22time_away_from_now%22%3A63%2C%22trigger%22%3A%22push_to_load_more%22%7D%2C%22handedness_status%22%3A%7B%22type%22%3A%22right%22%2C%22con%22%3A0.79599863%2C%22time_away_from_now%22%3A1%7D%2C%22ug_user%22%3A%7B%22diff_act_time%22%3A0%2C%22first_mf_time%22%3A0%2C%22last_act_time%22%3A0%2C%22reg_time%22%3A0%2C%22user_types%22%3A%5B%5D%7D%2C%22ug_device%22%3A%7B%22device_types%22%3A%5B201%5D%2C%22last_act_time%22%3A1795622400000%2C%22reg_time%22%3A0%7D%7D&unread_begin_note_id=6b07943e000000002b03d63a&unread_end_note_id=6aee950e000000000e00e529&unread_note_count=12&preview_ad=&preview_type=&loaded_ad=%7B%22ad_extra_info%22%3A%22%7B%5C%22last_impression_ad_id%5C%22%3A%5C%227490289064%5C%22%2C%5C%22loaded_ad_count%5C%22%3A%5C%220%5C%22%7D%22%2C%22ads_id_list%22%3A%5B%227522070223%22%2C%227490289064%22%5D%2C%22loaded_ad_pos_list%22%3A%5B%5D%2C%22loaded_ad_real_pos_list%22%3A%5B%5D%7D&home_ads_id=&feed_oaid=&user_action=0&personalization=1&is_break_down=0&orientation=portrait&last_card_position=-1&last_live_position=-1&last_live_id=&enable_live_shooting=false&enable_location_permission=false"
+  },
+  {
+    "name": "xy-business-params",
+    "offset": 2231,
+    "length": 32,
+    "value": "preferred_content_language=zh_cn"
+  },
+  {
+    "name": "xy-common-params",
+    "offset": 2263,
+    "length": 684,
+    "value": "fid=&gid=7f4e96977fe754c4b968ad9e0f1a0c14720ce25947359ec477cbddf5&device_model=phone&tz=Asia%2FShanghai&channel=BaiDu&versionName=9.54.0&deviceId=2261a27b-6e87-4e47-abb9-4d3d5b03bcfc&platform=android&sid=session.1779691339464260592563&identifier_flag=4&cpu_abi=arm64-v8a&nqe_score=84&project_id=ECFAAF&x_trace_page_current=explore_feed&lang=zh-Hans&app_id=ECFAAF01&uis=light&teenager=0&active_ctry=CN&cpu_name=Qualcomm+Technologies%2C+Inc+SM8150&dlang=zh&data_ctry=CN&SUE=1&launch_id=1795687935&id_token=&device_level=4&origin_channel=BaiDu&overseas_channel=0&mlanguage=zh_cn&folder_type=none&auto_trans=0&t=1795688917&build=9540805&holder_ctry=CN&did=fa362c0cb7fc5e9e3837df3b36cd3dc7"
+  },
+  {
+    "name": "xy-direction",
+    "offset": 2947,
+    "length": 2,
+    "value": "14"
+  },
+  {
+    "name": "xy-live-net-bandwidth",
+    "offset": 2949,
+    "length": 9,
+    "value": "1514640.0"
+  },
+  {
+    "name": "xy-live-net-networktype",
+    "offset": 2958,
+    "length": 43,
+    "value": "LowSpeed-MiddleLatency-LowLoss-MiddleStable"
+  },
+  {
+    "name": "xy-platform-info",
+    "offset": 3001,
+    "length": 76,
+    "value": "platform=android&build=9540805&deviceId=2261a27b-6e87-4e47-abb9-4d3d5b03bcfc"
+  },
+  {
+    "name": "xy-scene",
+    "offset": 3077,
+    "length": 14,
+    "value": "fs=0&point=601"
+  }
+]

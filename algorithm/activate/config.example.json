@@ -1,0 +1,40 @@
+{
+  "common": {
+    "deviceId": "<device UUID>",
+    "did": "<device did>",
+    "sid": "",
+    "fid": "",
+    "gid": "<registered gid>",
+    "build": "9540805",
+    "app_id": "ECFAAF01",
+    "platform": "android",
+    "uis": "light"
+  },
+  "unsigned_headers": {},
+  "user_agent": "<actual App user agent>",
+  "uniform_id": "<cached uniform_id>",
+  "form": {
+    "idfa": "",
+    "idfv": "",
+    "android_id": "<actual Android ID>",
+    "channel": "",
+    "pasteboard": "",
+    "category": "",
+    "oaid": "",
+    "android_version": "<SDK level>",
+    "mac": "",
+    "gaid": "",
+    "attribution_id": "",
+    "imei_encrypted": "",
+    "install_time": "<actual installation time>",
+    "install_first_open": true,
+    "open_url": "",
+    "after_register": false,
+    "last_login_user_id": "",
+    "extra_data": "{}",
+    "source": "0",
+    "did_cur_value": "<device did>",
+    "did_last_value": "",
+    "did_cur_source": "<observed DID source>"
+  }
+}

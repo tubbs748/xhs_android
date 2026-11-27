@@ -1,0 +1,59 @@
+{
+  "profile": {
+    "common": {
+      "deviceId": "2261a27b-6e87-4e47-abb9-4d3d5b03bcfc",
+      "did": "test-did",
+      "sid": "",
+      "fid": "",
+      "gid": "test-gid",
+      "build": "9540805",
+      "app_id": "ECFAAF01",
+      "platform": "android"
+    },
+    "uniform_id": "test-uniform-id",
+    "user_agent": "test-agent",
+    "known_signal": {
+      "battery": 98,
+      "device_model": "test model"
+    },
+    "network": {
+      "bandwidth": "1514640.0",
+      "type": "test-network"
+    }
+  },
+  "telemetry": "{\"x146\":\"test-gid\",\"measurement\":1.000}",
+  "request": {
+    "method": "GET",
+    "host": "rec.xiaohongshu.com",
+    "path": "/api/sns/v6/homefeed",
+    "raw_query": "oid=homefeed_recommend&cursor_score=&geo=eyJsYXRpdHVkZSI6MC4wMDAwMDAsImxvbmdpdHVkZSI6MC4wMDAwMDB9%0A&trace_id=00000000-0000-0000-0000-000000000001&note_index=0&real_note_index=0&refresh_type=1&last_refresh_type=3&client_volume=0.00&known_signal=%7B%22battery%22%3A98%2C%22device_model%22%3A%22test%20model%22%2C%22session_id%22%3A%2200000000000000000000000000000001-000%22%2C%22req_interval_info%22%3A%7B%22req_id%22%3A%22%22%2C%22req_ts%22%3A1795758299781%2C%22dwell_dur%22%3A0%2C%22notes%22%3A%22%22%7D%7D&unread_begin_note_id=&unread_end_note_id=&unread_note_count=0&preview_ad=&preview_type=&loaded_ad=%7B%22ad_extra_info%22%3A%22%7B%5C%22last_impression_ad_id%5C%22%3A%5C%220%5C%22%2C%5C%22loaded_ad_count%5C%22%3A%5C%220%5C%22%7D%22%2C%22ads_id_list%22%3A%5B%5D%2C%22loaded_ad_pos_list%22%3A%5B%5D%2C%22loaded_ad_real_pos_list%22%3A%5B%5D%7D&home_ads_id=&feed_oaid=&user_action=0&personalization=1&is_break_down=0&orientation=portrait&last_card_position=-1&last_live_position=-1&last_live_id=&enable_live_shooting=false&enable_location_permission=false",
+    "headers": {
+      "xy-direction": "14",
+      "xy-business-params": "preferred_content_language=zh_cn",
+      "X-B3-TraceId": "abababababababab",
+      "x-xray-traceid": "abababababababababababababababab",
+      "xy-scene": "fs=0&point=601",
+      "xy-live-net-bandwidth": "1514640.0",
+      "xy-live-net-networktype": "test-network",
+      "x-legacy-did": "2261a27b-6e87-4e47-abb9-4d3d5b03bcfc",
+      "x-legacy-fid": "",
+      "x-legacy-sid": "",
+      "x-mini-gid": "test-gid",
+      "x-mini-mua": "eyJhIjoiRUNGQUFGMDEiLCJjIjoyLCJrIjoiOGY0MGM1YWRiNjhmMjU2MjRhZTViMjE0ZWE3NjdhNmVjOTRkODI5ZDNkN2I1ZTFhZDFiYTZmM2UyMTM4Mjg1ZiIsInAiOiJhIiwicyI6IjAwMDEwMjAzMDQwNTA2MDcwODA5MGEwYjBjMGQwZTBmMTAxMTEyMTMxNDE1MTYxNzE4MTkxYTFiMWMxZDFlMWYyMDIxMjIyMzI0MjUyNjI3MjgyOTJhMmIyYzJkMmUyZjMwMzEzMjMzMzQzNTM2MzczODM5M2EzYjNjM2QzZTNmIiwidSI6InRlc3QtdW5pZm9ybS1pZCIsInYiOiIyLjEwLjUifQ.WVuN2gsx-DvLOGELeJD1r2l2C9eIn1OQWVinkaYvyWCPP0m5oi2OazKH6JqWpS7u.",
+      "x-mini-sig": "8c63edf0bee86a027efc3d9eba8f61832af3ed15532831fc1d56c9bf963a96a6",
+      "x-mini-s1": "AAIAAAABzlVPBCZEVC6MUWZg95olPPTGkTv+akMZ167+psM2mazW5fpznVPPK/uY55x4wMWFH+iLwdWB/t8=",
+      "xy-common-params": "deviceId=2261a27b-6e87-4e47-abb9-4d3d5b03bcfc&did=test-did&sid=&fid=&gid=test-gid&build=9540805&app_id=ECFAAF01&platform=android&launch_id=1795758299&t=1795759213&x_trace_page_current=explore_feed",
+      "User-Agent": "test-agent",
+      "Referer": "https://app.xhs.cn/",
+      "xy-platform-info": "platform=android&build=9540805&deviceId=2261a27b-6e87-4e47-abb9-4d3d5b03bcfc",
+      "shield": "XYjf4AB1Vpnoqm16RIlZz5ZE0D9opW0aqdw1nD42axcofde8Ch/BgkM9+FzcVdca4fh7UojE3+PwA1CfPIW6/UghVWVFvGmk9LGg2BD96UqvpSjtcSjhScUI0A"
+    },
+    "generation": {
+      "mua": "new-session-encoding",
+      "signatures": "computed",
+      "counter": 2,
+      "timestamp_ms": 1795758299781,
+      "time_offset_ms": 914087
+    }
+  }
+}
