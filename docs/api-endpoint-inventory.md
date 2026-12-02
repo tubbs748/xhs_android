@@ -126,6 +126,72 @@ profile tab 体系：`/api/sns/v2/user/tab/second_filter`；主页内搜索 `v1/
 - `xy-direction` 全部端点恒 `14`（含 POST）。
 - 注：Pixel 游客 sid 当日对 feed/search 仍有效；新匿名 sid 签发（activate）被 -18001 风控拒绝（详见 docs/xy-headers-sources.md / 记忆 xhs-device-state）。
 
+## 游客网络策略机制（2026-12-02 静态补充，jadx 9.54.0）
+
+**客户端对读接口零登录门控**：`isTourist()`（UserServiceImpl:358）全 app 仅 6 处引用，无一在请求路径；NoteDetailRepository/评论仓库无 isLogin 检查——游客态照发 preload/评论/详情推荐流，墙完全由服务端裁决。服务端拒绝后客户端有三条转登录链（全部配置服务端下发）：
+
+1. **HTTP 链** `uvd/e.java`（OkHttp 拦截器，proceed 之后检查）：HTTP code ∈ `android_guest_login_intercept_http_path_codes`（Set<Integer>）∧ path contains `android_guest_login_intercept_http_path_allowlist`（List<String> 子串匹配）→ `awaitGuestLoginDecision` 挂起请求（AtomicInteger 并发上限 1、90s timeout）→ `GuestLoginServiceImpl.showLoginPage`（HalfWelcomeActivity 半屏登录）→ 登录成功 `chain.proceed(request)` **透明重放**。
+2. **业务码链** `uq/e0.java:2252 E0(ServerError)`（AccountManager 游客态错误处理）→ `IGuestLoginService.tryHandleGuestBizError(path, code)`：错误码 ∈ `guest_login_intercept_config.trigger_error_codes`（JSON 配置类 e49.b.a：trigger_error_codes / guide_text_map / login_page_style / login_after_action），path 命中 `android_guest_login_intercept_path_whitelist` 则**豁免不弹**（f(str) 取反）；只弹页无重放。
+3. **UI 计数链**：搜索响应下发 `SearchLoginConfig{@q guest_note_limit, login_guide_trigger_limit, login_guide_trigger_daily_limit}`（SearchLoginConfig.java:29/57），游客浏览计数达标弹登录引导（消费点 vq/b.java:153）。
+
+辅助配置键：`guest_login_homefeed_manual_refresh_thresholds`、`guest_api_error_login`（APM）、`account_guest_login_intercept_exp`（实验分组，两链共用）。
+
+**推论**：上表 -100 = 服务端对旧 recon3 游客 sid 的 per-path 策略，非客户端固定接口面；配置可动态改。**矩阵需用新 activate 签发的匿名 sid 复测**（D3/D3b 系 clean-cycle sid 或新身份）。
+
+### 复测结果（2026-12-02，clean-cycle-2 匿名 sid，harness/guest_surface_probe.py）
+
+环境：edith.xiaohongshu.com；身份=experiment-clean-cycle-2（pixel4-flame 系，12-02 activate 签发）；构造=clean_cycle stage_search 同形 GET wire（x-mini 全新 mua counter 递增+shield mode-4 s.xml key）；8 请求间隔 2.5s；证据=emu_out/gid/forge/experiment-clean-cycle-2/guest-probe/。
+
+| 探针 | HTTP | code | 结果 |
+|---|---|---|---|
+| v10/search/notes（控制组） | 200 | 0 | ✅ 200+ items，取 note_id/xsec_token/userid |
+| **v1/note/detailfeed/preload** | 200 | 0 | ✅ **笔记正文放行**：preload_map[id] 含 images_list（xhscdn 签名 URL 3024×4032）/user/comment_page |
+| v5/note/comment/list | 200 | **-100 请登录账号** | ✗ **真实路径级登录墙**（msg 与会话过期的"登录已过期"不同） |
+| v1/note/imagefeed | 200 | 0 | ✅ 详情页推荐流放行（卡片 note_list 形态） |
+| v1/note/{note_id}/meta | 404 | — | 无路由（该路径本版本服务端未部署） |
+| v1/search/hot_list | 200 | 0 | ✅ items + hot_list_id |
+| v10/search/videos | 200 | 0 | ✅ |
+| **v3/user/info** | 200 | 0 | ✅ **真实用户资料**（nickname/red_id/fans/desc 全量）——11-27 的 -100 属旧 sid 降级，非路径策略 |
+
+**结论修正**：新匿名 sid 的可见面 = homefeed + search/notes + search/videos + hot_list + **note 详情（preload）** + **user/info** + imagefeed（详情页推荐流）；评论区是真实的路径级登录墙（-100 请登录账号）。两轮矩阵差异证明服务端按 **sid 状态分档**（旧 recon3 sid 被降级为 feed/search-only），而非固定路径策略。
+
+**构造教训（进 harness 的两个 bug）**：① config.json 的 common.sid 是 activate **前**保存的空串——签发 sid 必须从 activate-result.json 取；② preload 的 `data` 参数是 JSON 字符串，urlencode 会做一次百分号编码，手工再 quote() 会双重编码（服务端报 `required struct with json format`）。
+
+### 复测第二批（同日，--from user_posted，harvest 从落盘恢复不重发 search）
+
+| 探针 | HTTP | code | 结果 |
+|---|---|---|---|
+| **v4/note/user/posted** | 200 | 0 | ✅ **作者笔记列表放行**：12 notes + has_more（msg='success' 英文=独立后端服务） |
+| v3/search/user | **460** | -100 登录已过期 | ✗ **网关级墙**（HTTP 460，非业务层） |
+| v4/search/notes/recommend_info | 200 | 0 | ✅（data 空列表也 200） |
+| v4/search/recommend | 200 | 0 | ✅ |
+| v1/search/queryrec/note | 200 | 0 | ✅ {words} |
+| v2/search/filter | **460** | -100 登录已过期 | ✗ 网关级墙 |
+
+**两种墙形态定稿**：① **HTTP 460 网关墙**（code=-100"登录已过期"）= 要求真实登录会话，游客 sid 直接在网关被拒——v3/search/user、v2/search/filter；② **HTTP 200 业务墙**（code=-100"请登录账号"）= 请求进了业务层被路径策略拒——v5/note/comment/list。另外 v1/note/{id}/meta = 404 无路由。
+
+**匿名 sid 最终读面（11 端点 200）**：homefeed、search/notes、search/videos、hot_list、**note 详情 preload**、**user/info**、imagefeed、**user/posted（作者笔记列表）**、recommend_info、search/recommend、queryrec/note。登录墙仅：评论区、用户搜索、搜索 filter（+一切写接口）。浏览全链路（feed→搜索→详情→作者主页→作者笔记列表）已全部匿名可达。
+
+**构造包化（同日）**：上述 wire 已固化为 `algorithm/apis/`（`params.py` 全端点 query 构造器/known_signal/harvest + `client.py` EdithClient + `transport.py` + CLI `python -m algorithm edith --endpoint …`），`harness/guest_surface_probe.py` 改为其薄驱动（14 探针语义不变）。验证：EdithClient.build 与探针原 build_request 同 session/key/counter/clock 下**逐字节一致**（除随机 traceid）；`search_notes_query` 与 `api_probe.build_search` 参数集/顺序/静态值全同；单编码纪律（urlencode 一次，禁手工 quote）进 params 与测试。离线测试 72 项全过（`algorithm/tests/test_apis_edith.py` 新增 9 项）。
+
+### 游客候选接口清单（静态无门控，待实测）
+
+| 域 | 端点 | 定义处 | 备注 |
+|---|---|---|---|
+| edith | `v1/note/detailfeed/preload` GET/POST | NoteDetailService.java:76-81 | xsec_token 必须来自列表响应 |
+| edith | `v5/note/comment/list` | CommentService.java:105（18 参 @t） | 评论主列表 |
+| edith | `v3/note/comment/sub_comments` | CommentService.java:133 | 子评论 |
+| edith | `v1/interaction/comment/merged/l1/page` / `v1/interaction/comment/l1/sub/page` | CommentService.java:123/110 | 合并页/备份链路 |
+| edith | `v1/note/imagefeed` | NoteDetailService.java:176（queryNoteDetailFeedData3Up，降级变体 :181） | 详情页推荐流 |
+| edith | `v1/note/{note_id}/meta` | NoteServices.java:19（@s 路径参数） | 笔记元信息 |
+| edith | `v1/search/hot_list`、`api/store/ps/discovery/hot_list` | AliothServices.java:117/123 | 热搜 |
+| edith | `v2/search/filter`、`v4/search/recommend`、`v1/search/queryrec/note`、`v10/search/extract/text` | AliothServices | 搜索辅助族 |
+| edith | `v10/search/videos` | AliothServices.java:179 | 视频搜索 |
+| rec/edith | `v4/note/videofeed`、`v1/note/imagefeed`（feed 形态）、`v1/localfeed` 族、`v5/page/notes` | 各 service | 流媒体/附近 |
+| edith | `v1/homefeed/client_downgrade/{assemble,report,sync_fetch_noteids}` | — | homefeed 降级链路 |
+
+用户域（预期仍 -100）：`v3/search/user`、`v3/user/info`、`v4/note/user/posted`、followers/followings、写接口（like/collect/follow/comment/post）。
+
 ## 附：本清单之外的完整端点宇宙
 
 `grep -rhoE '"/api/sns/[a-z0-9_/{}$.-]+"' jadx_out/sources | sort -u` ≈ 300+ 条（含 live/agentspark/inspiration/mappoi/questionnaire 等业务域）。上述仅目标三类。

@@ -62,7 +62,22 @@ class ActivateClient:
     is retained in the raw response; it is not used as the mode-4 shield key.
     """
 
-    def __init__(self, config, prefs, *, clock=time.time, time_offset_ms=0, counter=2):
+    def __init__(
+        self,
+        config,
+        prefs,
+        *,
+        clock=time.time,
+        time_offset_ms=0,
+        counter=2,
+        exchange_private_key=None,
+        session_private_key=None,
+        session_random_s=None,
+    ):
+        """exchange_private_key pins client_public_key_base64; session_private_key
+        and session_random_s pin the x-mini envelope k/s. A native device uses its
+        current launch key (libtiny .bss 0x8D68F0) for the exchange and envelope,
+        and initializes the session once per launch, so all are launch-scoped."""
         if set(config) != {"common", "unsigned_headers", "user_agent", "uniform_id", "form"}:
             raise ValueError("config requires common/unsigned_headers/user_agent/uniform_id/form")
         self.config = copy.deepcopy(config)
@@ -91,13 +106,16 @@ class ActivateClient:
             raise ValueError("counter must be uint32")
         if config["form"].get("did_cur_value") != c["did"]:
             raise ValueError("form did_cur_value must match common.did")
-        self.exchange_private_key = secrets.token_bytes(32)
+        self.exchange_private_key = (
+            secrets.token_bytes(32) if exchange_private_key is None else exchange_private_key
+        )
         self.exchange_public_key = base64.b64encode(x25519(self.exchange_private_key)).decode(
             "ascii"
         )
         self.body = encode_form(activate_fields(self.config["form"], self.exchange_public_key))
         self.key = load_hmac_key(prefs, c["deviceId"])
-        self.session = Session.create()
+        self.session = Session.create(private_key=session_private_key,
+                                      random_s=session_random_s)
         self.clock, self.time_offset_ms, self.counter = clock, time_offset_ms, counter
         self.launch_id = str(int(clock()))
         self.transport = ActivateTransport()

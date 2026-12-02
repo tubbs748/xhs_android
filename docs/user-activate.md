@@ -2,7 +2,11 @@
 
 实现位于 `algorithm/activate/`，CLI 为 `python3 -m algorithm activate`。完成表单构造、X25519 公钥、mua/sig/s1/shield、HTTPS、Cookie/gzip、业务响应解析与一次 mode-4 challenge 重试。运行时只依赖标准库。
 
-当前验证结论：**原生 POST 消息与完整 shield 对拍通过；没有取得新的真实激活成功响应。** 本轮没有向 activate 发送网络请求。首次无缓存设备的 key 初始化以及 mode-1 签名仍不在已实现范围内，因此不能声称完成从空设备到 sid/uid 的全过程。
+当前验证结论：**原生 POST 消息与完整 shield 对拍通过。2026-12-02 恒定化实验首次完成从空设备到 sid/uid 的全过程（HTTP 200、code=0、真实 session/userid 签发，artifacts/emu_out/gid/forge/experiment-constancy-1/）**。此前 activate 恒 -18001 的根因是 shield 初始化握手缺失，不是表单字段或 x303/x302 漂移（同请求仅随机化这三个值的阴性对照同样成功，见 [x303-generator.md](x303-generator.md) §8）。
+
+**2026-12-02 补（新 sid 业务面）**：签发的两条 session（同 uid，服务端重复 activate 轮换补发）在 ~25 分钟后对 homefeed/search 全部不可用——sid A 双端 `-100 登录已过期`，sid B homefeed `461/300011+Verifytype:290` 风控验证墙、search -100。activate 响应的游客策略（guest_note_limit=12 等）表明权限正常，判定发生在会话/风控层。双 activate（6 秒内）与同设备多 sid 快速探测是否自伤、以及伪造指纹 session 是否签发即隔离，尚未分辨；干净单次周期实验待做（详见 x303-generator.md §8）。
+
+**2026-12-02 补（D2/D3 破墙）**：D2 纯净设备单次 activate 仍撞 300011 → **自伤假设证伪，签发即标记**。D3 把 bootstrap 移到 native 首请求位置（GET cold_start_config，mode-0→406→mode-4 challenge→重试，请求带 SSK 公钥）后 activate 恰好一次，5 秒后 **homefeed 200（10 notes）+ search 200（18 真实笔记）双通——300011 未触发，物理机等效的匿名注册周期首次走通**（experiment-clean-cycle-2/，详见 x303-generator.md §8 第 5-6 条）。与 D2 的唯一 wire 差异是 cold_start_config 引导位置+SSK 公钥请求，机制归因待复现确认。D3b（同日，experiment-clean-cycle-3/）在全新三星 S23 系列指纹上完全复现（homefeed 200/10 notes + search 200/18 notes）——**机制归因成立，设备系列不是变量**；设备系列切换用 `artifacts/harness/device_profiles.py`（`--device samsung-s23`，register/profile/mua/UA 四面一致化）。
 
 ## GLM 的 Xiaomi 联网记录与复核修正
 
@@ -15,7 +19,7 @@ GLM 在 `/tmp/xiaomi_anon`、`/tmp/xiaomi_anon2` 等目录保存了构造设备�
 - x185/x302/x303 等仍含未经原始生成逻辑验证的替代值。随机私钥对随机数据产生的 ECDSA 签名，不等价于已还原 App 的 x303。
 - 已保存后期请求中的 after_register 均为 false；A/B 变体脚本虽存在，本次检查未发现对应结果文件。
 
-因此撤回本节此前的“与构造无关、只剩环境/策略”“shield/s.xml 谱系与设备关联均已排除”“无盾请求与 native 逐字节同形”等判断。现有材料确认失败结果，尚不足以定位单一服务端拒绝原因。mode-0 初始化实验与自动重试见 [shield 初始化文档](shield-initialization.md#空缓存初始化与是否存在专门接口)，mode-1 消费逻辑仍是实现缺口。
+因此撤回本节此前的“与构造无关、只剩环境/策略”“shield/s.xml 谱系与设备关联均已排除”“无盾请求与 native 逐字节同形”等判断。现有材料确认失败结果，尚不足以定位单一服务端拒绝原因。mode-0 初始化实验与自动重试见 [shield 初始化文档](shield-initialization.md#空缓存初始化与是否存在专门接口)。**2026-12-02 补：mode-0 盾头首发 → 406 → 装载下发 key 同客户端重试已是实测可用的完整握手；规范 bootstrap 下服务端下发的是 mode-4 challenge（旧脚本的 mode-1 是删盾头/畸形盾引出的“重确认”症状）。mode-1 的原生消费分支仍未还原，但已知不再是匿名签发的必经路径。**
 
 无 sid 的 device_params_info 和搜索样本返回 -100；带旧 sid 的启动顺序不能直接当作首次无身份启动顺序，更不能据此证明所有设备、所有版本的服务端策略。端点观测另见 [接口清单](api-endpoint-inventory.md)。
 

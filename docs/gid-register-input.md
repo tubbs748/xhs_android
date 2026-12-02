@@ -90,19 +90,19 @@ URL 同样按 X2 的长度截取：register 的长度为 `0x32=50`；Content-Typ
 | `x237` | 9840660480 | `/sdcard` 的可用容量：`f_bavail * f_frsize` |
 | `x46` | `c3b871b564346fd3` | 来自 Java 回调路径，16 个 hex 字符；尚未证明就是 Android ID，不以外观命名 |
 | `x47` | 35 字符 UUID 形字符串 | `sub_2E9354` 读取 `/proc/sys/kernel/random/boot_id`，缓存到 `0x8DB3E0` 对应对象后加入 JSON；有末位截断，见下文 |
-| `x49` | 当前 `base.apk` 安装路径 | 包信息初始化 `sub_2E97A8`，取字符串对象 `0x8DA4C0`；值为本应用 APK 路径 |
+| `x49` | 当前 `base.apk` 安装路径 | 包信息初始化 `sub_2E97A8`，取字符串对象 `0x8DA4C0`；值为本应用 APK 路径。2026-12-02 补充：`sub_2E97A8` 内部=Java 桥 `sub_31EED4` cmd **0x50B439FD**=`t.h()`(PackageInfo,GET_SIGNATURES/GET_SIGNING_CERTIFICATES,带缓存)——即"包信息+签名"一体采集器,APK 路径与签名材料同源 |
 | `x76` | `8` | `sub_2EBB68` 返回结构中的一个整数，底层缓存由 `sub_2EAB18` 初始化；尚未把具体采集 API 闭环，不直接等同于 CPU 核数 |
 | `x77` | `flame` | 产品/硬件名称形字符串；完整属性读取来源待确认，不能仅因与 `x25` 相等就合并来源 |
-| `x85` | 64 个 hex 字符 | 异步结果缓存 `0x8DB7E8`，经完成标记/等待后读取；尚未证明其原始输入或摘要算法 |
+| `x85` | 64 个 hex 字符 | **已闭环(2026-12-02)**:=`hex(AMediaDrm(Widevine) deviceUniqueId)`(pthread 异步预计算,缓存 0x8DB7E8,锁 8DB750;NDK `AMediaDrm_getPropertyByteArray(drm,"deviceUniqueId")`→sub_50C2E4 小写 hex;非摘要算术) |
 | `x86` | 40 个大写 hex 字符 | `sub_2E33A4` 初始化的结果，经原生缓存加入；未证明是 APK 证书 SHA-1 |
 | `x110` | 35 字符 UUID 形字符串 | `sub_2E9588` 读取 `/proc/sys/kernel/random/uuid`，缓存到 `0x8DB408` 对应对象后加入 JSON；有末位截断 |
 | `x123` | `Dalvik/2.1.0 ...` | 系统 User-Agent 形字符串；native 获取/缓存链为 `sub_2E4174`，更深的 Java 调用语义待补齐 |
 | `x128` | `config: ...` 与 `abi: ...` 两行 | Android 资源配置与 ABI 描述，包括语言、屏幕尺寸/dpi、方向、夜间模式等；这里确认内容，不声称已还原具体采集 API |
 | `x137` | `A0809E9537AF464661004A56CC971ED8` | 7 个运行时 32 位值按内存字节拼接后做 MD5，大写 hex；已逐字节复算 |
 | `x145` | 包名 → gid 对象 | 与已有 gid 映射语义和值一致；本次存的是更新前 gid |
-| `x165` | 9 个编号键对应的连字符分隔记录 | 结构化环境记录，含时间戳形、数值及 hex 分量；各编号对应的对象和分量定义未完成，不能直接宣称为已确定的文件 inode/检测列表 |
+| `x165` | 9 个编号键对应的连字符分隔记录 | **已闭环(2026-12-02 T2 第三批)**：12 条路径的 lstat+statfs 文件系统指纹 map，见下文同日节 |
 | `x180` | 36 字符 UUID 形字符串 | 本次真实存在的标识；来源与生命周期尚未确认，不归类为账号 ID 或 boot_id |
-| `x189` | 一条连字符分隔记录 | 与本样本 `x165["4"]` 完全相同；具体对象和格式定义待确认 |
+| `x189` | 一条连字符分隔记录 | **已闭环(2026-12-02 T2 第三批)**：`/data/system/install_sessions` 的单条 statfs 指纹记录(缓存 0x8D8B28)，与 `x165["4"]` 同路径同格式故必然相等 |
 
 容量计算来自 `sub_1CCCCC` 中的乘法，分别使用 statfs 快照中的 `+0x10 / +0x20` 与 `+0x48`。`sub_2E51CC` 获取 `/data` 的 statfs，`sub_2E536C` 获取 `/sdcard` 的 statfs；运行时路径字符串槽分别是 `0x8D65D8`、`0x8D65A8`。本设备两组数值相同不代表所有设备都相同。
 
@@ -229,6 +229,24 @@ GT_T: ...
 
 该命令不连接手机、不发送网络请求；验证请求副本一致、明文加密结果一致、x137 的 MD5、boot_id 的截断关系，以及无关 Getui 请求的总长度和 body 长度。
 
-未完成的边界是：`e` 内各项、`x46/x76/x77/x85/x86/x128/x165/x180/x189` 的全部底层采集语义及生成器。不能因封包算法闭环，就把这些字段的含义也标成全部已还原。
+未完成的边界是：`e` 内各项、`x46/x76/x77/x86(输入面)/x128/x180` 的全部底层采集语义及生成器（`x85` 已于 2026-12-02 闭环=Widevine deviceUniqueId hex；`x165/x189` 已于同日第三批闭环=statfs 文件系统指纹，见下文）。不能因封包算法闭环，就把这些字段的含义也标成全部已还原。
+
+### 2026-12-02 值银行(sub_1CDADC)结构普查(T2 第一批)
+
+- **键不是静态产物(三路证伪)**:全库无 `x%d`/`"xNN"` 格式串与明文键串；.text/.data 无 u8/u16/u32 字段号表(相邻序列全查空);`sub_1CDADC` 与装配链 `sub_2AF010/0x181A58/0x1C03CC/0x1CB670` 均无 20/21/25/46/76/128/232… 立即数(命中皆 CFF 加数假阳性)。**结论:`sub_1CDADC` 不产键**——join 块(0x1CFC94/0x1CFFF4/0x1D0008…)做 `sub_151248` 拷贝+`MOV W9,#3` 初始化+push,产物是**有序 `vector<string>`**,键由下游按位置配给,键号来源=下游算术(2AF010 内仅见 UMULL 0x10624DD3/LSR38=÷1000、MADD −1000=mod、×0xF4240=1e6 的 ns→ms+µs 拆分,非键号)。
+- **0x1CDB94 的 `BLR` 落 `sub_2E247C`(加数 0x2831C5EC 是混淆加数,不是 t.b selector);真正的 Java 调用在 0x1CDBCC**:`sub_31EED4(jclass=8E2B10,jmethodID=8E2B18, cmd=0xDE84C8DA)`=**rjc.f.a() 取 Context**,供 PackageManager 系采集器复用。
+- **两个底层原语**:`sub_512CC4(buf,len=200,out)`=**两端 trim 空白(9-13/32)≤200 字符**返回 {string,ok};`sub_512A7C(path,out)`=**openat(AT_FDCWD)+read+close 整文件读取**(EINTR 重试)。
+- **5 个微型采集器同构**:`sub_2F0A84/2F1320/2F17B4/2F2094/2F21A0`=once→producer(7C 壳 30CC00/30C8B4/30C838/30C5D4/30C558=锁/解锁+内层 CFF)→512CC4 trim。内层 CFF 经 GOT 槽+加数间接调用(符号求值器可解),叶子语义:**sub_16CB20=fork+pipe 命令执行套件**(fork@0x16CD94+close+errno×N+urandom)、sub_2B85F0=ioctl 采集、sub_2C292C=JSON 解析器、sub_32A078=strtol 解析、sub_16B78C='vmp.m' wasm 读取。
+- **sub_2E97A8=t.h() 签名/包信息采集器**(cmd 0x50B439FD,§2.4 权威表),在值银行尾部 0x1D56D4 调用(紧邻 x47 块 0x1D56A8);**sub_5B4900=PackageManager 采集器**(串 'activityInfo'/'ResolveInfo',经 `sub_1BADE8`=JNIEnv vtable idx 35 **CallObjectMethodV**),值银行内两调用点 0x1D1B6C/0x1D1E18。
+- **sub_2E89E8(src,len,ctx)→string=共享字节→串工具**(值银行 ×8);其中一块(0x1D2904)形态=**C 串(8DA568)+实测时长(now_ms 差值)**→缓存 8D8B78——与 x165/x189 记录形字段相关。
+- trace 窗口(qbdi 0x186B28 init)不覆盖值银行执行(1CDADC/采集器地址段 0 命中),运行时证据须另行 hook。
+- **第二批修正(T2 同日)**:①值银行内 31EED4 实际只有 **1 处**(0x1CDBCC=Context);此前普查记的"第二处 t.b(0x1CDDBC)"实为经 GOT 槽+加数 0x2831C5EC 的间接调用,目标 [0x868E40]+add=**sub_2BBB44**、[0x868E48]+add=**sub_181CE0**(同表族:868E20→2E247C、868E28→2E2610、868E30→184454、868E38→2CFE48)。②`x123` 链 `sub_2E4174` 内部=2A72B8(10 个 once,调 t.h×2)/2E495C(errno+free 文件操作形)/`sub_5BBBC0`(JNI 串包装:5AA004×3+jni_call_object_method_v)——UA 既有 native 路径也有 JNI 串路径;全库无 `http.agent`/`Dalvik/`/`; U; Android ` 明文(运行时构造或解密)。③fork 套件首段(0x16CB20-0x16D600)**零 .rodata 字符串引用**(只有异常文案)→命令串运行时解密,静态上限确认。④值银行两处 t.b 调用曾在摘要中记为 {0x1CDBCC,0x1CE0DC}——0x1CE0DC 位于数据区不可靠,作废。
+- **静态上限结论(2026-12-02,已被第三批部分推翻)**:x46/x77/x128/x180 的值级生成器在静态已到收益递减点(键号下游算术不可读+fork 命令串运行时解密+UA 材料串不可见)——**但 x165/x189 经第三批格式串+路径解密全闭环**(见下节),证明"运行时解密"不等于"静态不可读":配合 leaf_refs 闭式仍可离线恢复。下一手段=hook 值银行 once 块(152BB8 测试后/152CEC 标记前 watchpoint,一次拿全部缓存产物+调用栈),或 frida 全程 spawn 门控。
+- **第三批:x165/x189 全闭环(2026-12-02 T2)**,链条如下:
+  - **记录格式**:`statfs_record_builder`(sub_2EE0D8)=`fstatat(AT_FDCWD,path,buf,AT_SYMLINK_NOFOLLOW)`+`statfs(path,f)`(包装器 statfs_lstat_wrap_fsid=sub_324124,EINTR 重试,内联 SVC 0x4F/0x4F=statfs 系统调用 79),随后 `fmt_string_helper`(sub_5F95D8=std::string format(sret X8,fmt X0,variadic))以 **`%ld%09ld-%lu-%lu-%s-%lu`**(23B 运行时解密模板,once 8DA248,工厂 fmt_str_factory_23B=sub_30DB48,leaf 1673C0)拼记录:参数=**st_ctime, st_ctime_nsec(%ld%09ld 拼接=段1)、st_ino(段2)、st_dev(段3)、f_fsid 以 `%08x%08x`(明文模板@0x10E971,全库唯一 statfs 串;=段4)、statfs 首字段 f_type(段5)**。样本验证:record"12"段1=1230768000|000000000=**2009-01-01 经典 Android fs 时间戳**;段3=64807=0xFD27 与段4"0000fd27…"吻合;/sdcard 记录 st_dev 不同=跨分区。
+  - **x165 = 12 路径文件系统指纹 map**:`x165_path_vector_builder`(sub_2EE4B4,外层 once 8DB060)=12 个串行 once(旗标 8DA238..8DA188 步进 0x10),各 producer 为**路径串解密工厂**(alloc 24→memcpy 模板→leaf 解密),解出的 12 路径按序压 vector **x165_path_vector(0x8DB080,12 槽)**:①/data/system ②/data/data ③/data/data/com.android.shell ④/data/system/install_sessions ⑤/data/data/com.google.android.webview ⑥/data/data/com.google.android.gms ⑦/dev/__properties__/u:object_r:radio_prop:s0 ⑧…/ffs_prop:s0 ⑨…/debuggerd_prop:s0 ⑩/dev/fd/1 ⑪/dev/fd/0 ⑫/sdcard。语义=**反篡改面**:shell 数据目录(root 指示)、GMS/webview 存在性、SELinux 属性上下文文件、stdin/stdout 重定向检测、/sdcard 跨分区对照。尾部 once(8DB068)→`x165_numbered_join_loop`(sub_324000):k=1..12 逐路径调 statfs_record_builder,**非空记录以 to_string(k)(sub_152044)为键经 json_member_insert(sub_2B5AF0)/json_member_assign(sub_181CE0)插入 JSON 对象 x165_json_object(0x8DB070)**,空记录(双 syscall 都失败)→键缺省——**键号=循环计数,静态可读**(推翻"键号静态不可读"的普遍结论,只在装配链成立);序列化器=0x2B6BDC(out,&8DB070)。样本缺键 3/5/8=slot③(com.shell)/⑤(webview)/⑧(ffs_prop)stat 失败。
+  - **x189 = 独立单条记录**:值银行内 3 个独立 statfs 块(once→路径工厂→statfs_record_builder→缓存):**8D8B00=shell(once 8D6158,路径工厂 path_factory_shell_data=sub_2CD16C)、8D8B28=install_sessions(once 8D6138,sub_2CD080)←x189、8D8B50=webview(once 8D6118,sub_2CCF94)**;`x189` 亦为 12 路径之一,同路径同格式故与 x165["4"] 恒等(样本实证)。两个非 install_sessions 的独立记录(shell/webview)进有序 vector 由下游配给(键号未定,样本文档样本 register d 中无第三条记录形字段,可能落在 profile/mua 或被配给为其他字段)。
+  - **x86 关联**:复合摘要 sub_2E33A4 内 3 个 statfs_record_builder 调用点(0x2E3D88/0x2E3E1C/0x2E3EB0),记录经 sub_513094 喂摘要(另有 2F17B4 采集器+sub_2BF28C SIMD 变换喂料)——x86 的 12+ 路源含 3 条 statfs 指纹。
+  - **遗留**:sub_2FFB48(triple_file_reader,6676B CFF)3 次 slurp_file(路径=运行时缓存槽,W2=0xA)未归属;0x1D2904 块(C 串 8DA568+时长→8D8B78)形状未变;**x180(36 字符 UUID)与 x46/x77/x128 仍开放**。
 
 采集入口、Java 反向调用、异步传感器以及 register 之外的字段覆盖，见 [libtiny 数据采集位置与已观察字段](tiny-data-collection.md)。
