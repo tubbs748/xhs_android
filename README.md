@@ -85,6 +85,7 @@ python3 -m algorithm activate --help    # build 离线构造 / send 联网
 | 审计/过程 | [xiaomi-anonymous-registration-audit](docs/xiaomi-anonymous-registration-audit.md) | 对 LLM 生成实验脚本的审计与结论撤回 |
 | | [glm_experience](docs/glm_experience.md) | LLM 辅助分析的能力边界记录 |
 | 新版本分诊 | [new-version-triage](docs/new-version-triage.md) | 版本监控、分诊三步、三档判定、脆弱点清单 |
+| | [api-diff-958](docs/api-diff-958.md) | 9.54→9.58 接口层 diff(核心零变化,业务面增删清单) |
 | 工具 | [tools/version_monitor.py](tools/version_monitor.py) / [tools/cff/](tools/cff/README.md) | Play 版本监控;libtiny CFF 去平坦化工具链(P-code + 轨迹引导) |
 
 ## 方法论约定
