@@ -77,6 +77,7 @@ python3 -m algorithm activate --help    # build 离线构造 / send 联网
 | | [x-mini-gid-source](docs/x-mini-gid-source.md) / [gid-layers](docs/x-mini-gid-layers.md) / [gid-request](docs/x-mini-gid-request.md) / [gid-forge-flow](docs/x-mini-gid-forge-flow.md) / [gid-register-input](docs/gid-register-input.md) | gid 来源、register 流程与全自伪造链 |
 | libtiny | [01](docs/01-app-basics.md) ~ [05](docs/05-libtiny-1668b8-indirect-jump.md), [08](docs/08-libtiny-vm-structure.md) | app 基础 / 静态分析 / wasm 模拟 / 间接跳转 patch / VM 结构 |
 | | [cff-jni-onload](docs/cff-jni-onload-cleanup.md) / [single-function](docs/cff-single-function-cleanup.md) / [cross-function](docs/cff-cross-function-validation.md) | CFF 混淆清理过程与验证 |
+| | [cff-pcode-958-evaluation](docs/cff-pcode-958-evaluation.md) | P-code + 轨迹引导去平坦化路线评估(9.58 实测,工具在 tools/cff/) |
 | | [tiny-data-collection](docs/tiny-data-collection.md) / [lua-script-capture](docs/lua-script-capture.md) | 采集字段清单、.enc/Lua 脚本捕获 |
 | 协议流程 | [homefeed-python](docs/homefeed-python.md) | 纯 Python homefeed 重放(联网 200) |
 | | [user-activate](docs/user-activate.md) | activate 接口、表单、GLM 脚本问题清单 |
@@ -84,6 +85,7 @@ python3 -m algorithm activate --help    # build 离线构造 / send 联网
 | 审计/过程 | [xiaomi-anonymous-registration-audit](docs/xiaomi-anonymous-registration-audit.md) | 对 LLM 生成实验脚本的审计与结论撤回 |
 | | [glm_experience](docs/glm_experience.md) | LLM 辅助分析的能力边界记录 |
 | 新版本分诊 | [new-version-triage](docs/new-version-triage.md) | 版本监控、分诊三步、三档判定、脆弱点清单 |
+| 工具 | [tools/version_monitor.py](tools/version_monitor.py) / [tools/cff/](tools/cff/README.md) | Play 版本监控;libtiny CFF 去平坦化工具链(P-code + 轨迹引导) |
 
 ## 方法论约定
 

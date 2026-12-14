@@ -1,0 +1,113 @@
+{
+  "9.58.0": {
+    "file": "/var/lib/openbot/OpenBot/Shared/xhs_libtiny_pcode/libtiny_9.58.0_apkpure.so",
+    "entry": "0x19aefc",
+    "size": 3836,
+    "sha256_fn": "6dd605f4f35bd44c7f515abae2474f387b00304306a28248a2cd39910df36ebb",
+    "n_ins": 959,
+    "n_br": 54,
+    "n_bl": 7,
+    "bl_targets": {
+      "0x137204": 3,
+      "0x1370d0": 3,
+      "0x75a710": 1
+    },
+    "mn_counts": {
+      "stp": 12,
+      "mov": 153,
+      "sub": 47,
+      "mrs": 1,
+      "ldr": 97,
+      "adrp": 95,
+      "stur": 9,
+      "str": 18,
+      "movk": 130,
+      "add": 225,
+      "br": 54,
+      "ldur": 15,
+      "blr": 7,
+      "cmp": 22,
+      "csinv": 1,
+      "ldarb": 3,
+      "tst": 3,
+      "csel": 24,
+      "b.ne": 1,
+      "ldp": 7,
+      "ret": 1,
+      "bl": 7,
+      "cset": 5,
+      "sturb": 2,
+      "strb": 4,
+      "ldurb": 6,
+      "ldrb": 10
+    },
+    "register_natives": [
+      {
+        "class": null,
+        "name": "a",
+        "signature": "(I[Ljava/lang/Object;)Ljava/lang/Object;",
+        "fnPtr": 5680872,
+        "fnOffset": 1486568,
+        "fnOffset_hex": "0x16aee8"
+      }
+    ]
+  },
+  "9.54.0": {
+    "file": "/var/lib/openbot/OpenBot/Shared/xhs_libtiny_pcode/libtiny_9.54.0_apkpure.so",
+    "entry": "0x199df4",
+    "size": 3724,
+    "sha256_fn": "977193c7e77211b884a07a819f17b1b4f68b7fe95c60853da78635e63cd8dab7",
+    "n_ins": 931,
+    "n_br": 54,
+    "n_bl": 7,
+    "bl_targets": {
+      "0x136588": 3,
+      "0x1366bc": 3,
+      "0x76ae60": 1
+    },
+    "mn_counts": {
+      "stp": 10,
+      "mov": 149,
+      "sub": 44,
+      "mrs": 1,
+      "ldr": 72,
+      "adrp": 90,
+      "stur": 20,
+      "movk": 128,
+      "add": 217,
+      "br": 54,
+      "ldur": 43,
+      "cmp": 20,
+      "cset": 4,
+      "sturb": 5,
+      "ldurb": 13,
+      "csel": 22,
+      "ldarb": 3,
+      "tst": 2,
+      "blr": 7,
+      "str": 10,
+      "bl": 7,
+      "and": 1,
+      "b.ne": 1,
+      "ldp": 6,
+      "ret": 1,
+      "csinv": 1
+    },
+    "register_natives": [
+      {
+        "class": null,
+        "name": "a",
+        "signature": "(I[Ljava/lang/Object;)Ljava/lang/Object;",
+        "fnPtr": 5678600,
+        "fnOffset": 1484296,
+        "fnOffset_hex": "0x16a608"
+      }
+    ]
+  },
+  "mnemonic_similarity": 0.0328,
+  "matched_blocks": 11,
+  "longest_common_mn_run": 12,
+  "const_overlap": 8,
+  "const_958_only": 103,
+  "const_954_only": 101
+}

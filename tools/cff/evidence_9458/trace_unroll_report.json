@@ -1,0 +1,39 @@
+{
+  "traces": {
+    "success": [
+      98,
+      56
+    ],
+    "getenv=-1": [
+      17,
+      17
+    ],
+    "getenv=-2": [
+      17,
+      17
+    ],
+    "getenv=+1": [
+      17,
+      17
+    ],
+    "findclass=NULL": [
+      49,
+      35
+    ],
+    "registernatives=-1": [
+      98,
+      56
+    ],
+    "registernatives=+1": [
+      98,
+      56
+    ],
+    "registernatives=INT_MIN": [
+      98,
+      56
+    ]
+  },
+  "nodes": 55,
+  "total_bytes": 4668,
+  "new_entry": "0x2000000"
+}

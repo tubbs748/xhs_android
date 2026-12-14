@@ -1,0 +1,504 @@
+{
+  "return": "0x10006",
+  "aborted": false,
+  "registrations": [
+    {
+      "class_ptr": 536870976,
+      "methods": [
+        {
+          "name": "a",
+          "signature": "(I[Ljava/lang/Object;)Ljava/lang/Object;",
+          "fnPtr": 5680872,
+          "fnOffset": 1486568
+        }
+      ]
+    }
+  ],
+  "br_trace": [
+    {
+      "br": "0x19af84",
+      "reg": "x9",
+      "val": "0x59b210"
+    },
+    {
+      "br": "0x19b21c",
+      "reg": "x8",
+      "val": "0x59b31c"
+    },
+    {
+      "br": "0x19b374",
+      "reg": "x9",
+      "val": "0x59b674"
+    },
+    {
+      "br": "0x19b694",
+      "reg": "x9",
+      "val": "0x59b454"
+    },
+    {
+      "br": "0x19b460",
+      "reg": "x8",
+      "val": "0x59b464"
+    },
+    {
+      "br": "0x19b4ac",
+      "reg": "x9",
+      "val": "0x59b2f8"
+    },
+    {
+      "br": "0x19b318",
+      "reg": "x9",
+      "val": "0x59b7b8"
+    },
+    {
+      "br": "0x19b7c4",
+      "reg": "x8",
+      "val": "0x59b92c"
+    },
+    {
+      "br": "0x19b9ac",
+      "reg": "x9",
+      "val": "0x59bcf0"
+    },
+    {
+      "br": "0x19bd0c",
+      "reg": "x9",
+      "val": "0x59bca4"
+    },
+    {
+      "br": "0x19bcb0",
+      "reg": "x8",
+      "val": "0x59bdc0"
+    },
+    {
+      "br": "0x19bdf4",
+      "reg": "x10",
+      "val": "0x59badc"
+    },
+    {
+      "br": "0x19bae8",
+      "reg": "x8",
+      "val": "0x59bc38"
+    },
+    {
+      "br": "0x19bca0",
+      "reg": "x9",
+      "val": "0x59bcf0"
+    },
+    {
+      "br": "0x19bd0c",
+      "reg": "x9",
+      "val": "0x59bca4"
+    },
+    {
+      "br": "0x19bcb0",
+      "reg": "x8",
+      "val": "0x59bcb4"
+    },
+    {
+      "br": "0x19bcec",
+      "reg": "x9",
+      "val": "0x59bca4"
+    },
+    {
+      "br": "0x19bcb0",
+      "reg": "x8",
+      "val": "0x59bd10"
+    },
+    {
+      "br": "0x19bd78",
+      "reg": "x9",
+      "val": "0x59b43c"
+    },
+    {
+      "br": "0x19b450",
+      "reg": "x9",
+      "val": "0x59b210"
+    },
+    {
+      "br": "0x19b21c",
+      "reg": "x8",
+      "val": "0x59b3fc"
+    },
+    {
+      "br": "0x19b438",
+      "reg": "x9",
+      "val": "0x59badc"
+    },
+    {
+      "br": "0x19bae8",
+      "reg": "x8",
+      "val": "0x59bbb4"
+    },
+    {
+      "br": "0x19bbf4",
+      "reg": "x10",
+      "val": "0x59b2f8"
+    },
+    {
+      "br": "0x19b318",
+      "reg": "x9",
+      "val": "0x59b7b8"
+    },
+    {
+      "br": "0x19b7c4",
+      "reg": "x8",
+      "val": "0x59b7c8"
+    },
+    {
+      "br": "0x19b840",
+      "reg": "x9",
+      "val": "0x59badc"
+    },
+    {
+      "br": "0x19bae8",
+      "reg": "x8",
+      "val": "0x59bbf8"
+    },
+    {
+      "br": "0x19bc34",
+      "reg": "x9",
+      "val": "0x59b7b8"
+    },
+    {
+      "br": "0x19b7c4",
+      "reg": "x8",
+      "val": "0x59ba6c"
+    },
+    {
+      "br": "0x19bab8",
+      "reg": "x10",
+      "val": "0x59b698"
+    },
+    {
+      "br": "0x19b6a4",
+      "reg": "x8",
+      "val": "0x59b6a8"
+    },
+    {
+      "br": "0x19b6ec",
+      "reg": "x9",
+      "val": "0x59babc"
+    },
+    {
+      "br": "0x19bad8",
+      "reg": "x9",
+      "val": "0x59b698"
+    },
+    {
+      "br": "0x19b6a4",
+      "reg": "x8",
+      "val": "0x59b76c"
+    },
+    {
+      "br": "0x19b7b4",
+      "reg": "x10",
+      "val": "0x59b7b8"
+    },
+    {
+      "br": "0x19b7c4",
+      "reg": "x8",
+      "val": "0x59ba00"
+    },
+    {
+      "br": "0x19ba68",
+      "reg": "x9",
+      "val": "0x59b674"
+    },
+    {
+      "br": "0x19b694",
+      "reg": "x9",
+      "val": "0x59b454"
+    },
+    {
+      "br": "0x19b460",
+      "reg": "x8",
+      "val": "0x59b5ac"
+    },
+    {
+      "br": "0x19b62c",
+      "reg": "x9",
+      "val": "0x59b698"
+    },
+    {
+      "br": "0x19b6a4",
+      "reg": "x8",
+      "val": "0x59b6f0"
+    },
+    {
+      "br": "0x19b728",
+      "reg": "x10",
+      "val": "0x59af88"
+    },
+    {
+      "br": "0x19af94",
+      "reg": "x8",
+      "val": "0x59af98"
+    },
+    {
+      "br": "0x19afe4",
+      "reg": "x10",
+      "val": "0x59b1f0"
+    },
+    {
+      "br": "0x19b20c",
+      "reg": "x9",
+      "val": "0x59af88"
+    },
+    {
+      "br": "0x19af94",
+      "reg": "x8",
+      "val": "0x59b0cc"
+    },
+    {
+      "br": "0x19b140",
+      "reg": "x9",
+      "val": "0x59b144"
+    },
+    {
+      "br": "0x19b160",
+      "reg": "x9",
+      "val": "0x59badc"
+    },
+    {
+      "br": "0x19bae8",
+      "reg": "x8",
+      "val": "0x59baec"
+    },
+    {
+      "br": "0x19bb2c",
+      "reg": "x9",
+      "val": "0x59b43c"
+    },
+    {
+      "br": "0x19b450",
+      "reg": "x9",
+      "val": "0x59b210"
+    },
+    {
+      "br": "0x19b21c",
+      "reg": "x8",
+      "val": "0x59b2b4"
+    },
+    {
+      "br": "0x19b2f4",
+      "reg": "x10",
+      "val": "0x59b2f8"
+    },
+    {
+      "br": "0x19b318",
+      "reg": "x9",
+      "val": "0x59b7b8"
+    },
+    {
+      "br": "0x19b7c4",
+      "reg": "x8",
+      "val": "0x59b8a8"
+    },
+    {
+      "br": "0x19b928",
+      "reg": "x9",
+      "val": "0x59b454"
+    },
+    {
+      "br": "0x19b460",
+      "reg": "x8",
+      "val": "0x59b4b0"
+    },
+    {
+      "br": "0x19b4f8",
+      "reg": "x9",
+      "val": "0x59b210"
+    },
+    {
+      "br": "0x19b21c",
+      "reg": "x8",
+      "val": "0x59b260"
+    },
+    {
+      "br": "0x19b2b0",
+      "reg": "x9",
+      "val": "0x59b698"
+    },
+    {
+      "br": "0x19b6a4",
+      "reg": "x8",
+      "val": "0x59b844"
+    },
+    {
+      "br": "0x19b870",
+      "reg": "x9",
+      "val": "0x59af88"
+    },
+    {
+      "br": "0x19af94",
+      "reg": "x8",
+      "val": "0x59b19c"
+    },
+    {
+      "br": "0x19b1e8",
+      "reg": "x9",
+      "val": "0x59b7b8"
+    },
+    {
+      "br": "0x19b7c4",
+      "reg": "x8",
+      "val": "0x59b9b0"
+    },
+    {
+      "br": "0x19b9fc",
+      "reg": "x10",
+      "val": "0x59af88"
+    },
+    {
+      "br": "0x19af94",
+      "reg": "x8",
+      "val": "0x59b054"
+    },
+    {
+      "br": "0x19b0c8",
+      "reg": "x9",
+      "val": "0x59b454"
+    },
+    {
+      "br": "0x19b460",
+      "reg": "x8",
+      "val": "0x59b630"
+    },
+    {
+      "br": "0x19b670",
+      "reg": "x9",
+      "val": "0x59b43c"
+    },
+    {
+      "br": "0x19b450",
+      "reg": "x9",
+      "val": "0x59b210"
+    },
+    {
+      "br": "0x19b21c",
+      "reg": "x8",
+      "val": "0x59b220"
+    },
+    {
+      "br": "0x19b25c",
+      "reg": "x10",
+      "val": "0x59b210"
+    },
+    {
+      "br": "0x19b21c",
+      "reg": "x8",
+      "val": "0x59b378"
+    },
+    {
+      "br": "0x19b3f8",
+      "reg": "x9",
+      "val": "0x59b454"
+    },
+    {
+      "br": "0x19b460",
+      "reg": "x8",
+      "val": "0x59b558"
+    },
+    {
+      "br": "0x19b5a8",
+      "reg": "x10",
+      "val": "0x59bca4"
+    },
+    {
+      "br": "0x19bcb0",
+      "reg": "x8",
+      "val": "0x59bd7c"
+    },
+    {
+      "br": "0x19bdbc",
+      "reg": "x10",
+      "val": "0x59badc"
+    },
+    {
+      "br": "0x19bae8",
+      "reg": "x8",
+      "val": "0x59bb6c"
+    },
+    {
+      "br": "0x19bbb0",
+      "reg": "x9",
+      "val": "0x59babc"
+    },
+    {
+      "br": "0x19bad8",
+      "reg": "x9",
+      "val": "0x59b698"
+    },
+    {
+      "br": "0x19b6a4",
+      "reg": "x8",
+      "val": "0x59b72c"
+    },
+    {
+      "br": "0x19b768",
+      "reg": "x10",
+      "val": "0x59b454"
+    },
+    {
+      "br": "0x19b460",
+      "reg": "x8",
+      "val": "0x59b4fc"
+    },
+    {
+      "br": "0x19b554",
+      "reg": "x10",
+      "val": "0x59b1f0"
+    },
+    {
+      "br": "0x19b20c",
+      "reg": "x9",
+      "val": "0x59af88"
+    },
+    {
+      "br": "0x19af94",
+      "reg": "x8",
+      "val": "0x59afe8"
+    },
+    {
+      "br": "0x19b050",
+      "reg": "x9",
+      "val": "0x59badc"
+    },
+    {
+      "br": "0x19bae8",
+      "reg": "x8",
+      "val": "0x59bb30"
+    },
+    {
+      "br": "0x19bb68",
+      "reg": "x10",
+      "val": "0x59babc"
+    },
+    {
+      "br": "0x19bad8",
+      "reg": "x9",
+      "val": "0x59b698"
+    },
+    {
+      "br": "0x19b6a4",
+      "reg": "x8",
+      "val": "0x59b874"
+    },
+    {
+      "br": "0x19b8a4",
+      "reg": "x9",
+      "val": "0x59b1f0"
+    },
+    {
+      "br": "0x19b20c",
+      "reg": "x9",
+      "val": "0x59af88"
+    },
+    {
+      "br": "0x19af94",
+      "reg": "x8",
+      "val": "0x59b164"
+    }
+  ]
+}

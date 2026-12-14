@@ -14,7 +14,7 @@
 
 - Google Play 直下:`apkeep -a com.xingin.xhs -d google-play OUT_DIR/`(开源工具,需要一对 Google 账号凭据;凭据不入库,存本地)。
 - 真机/模拟器:已装新版设备上 `pm path com.xingin.xhs` 后 `adb pull` 提取 base.apk。
-- 第三方镜像(如 APKPure)仅作旁证,不作为分析输入。
+- 第三方镜像(如 APKPure):二进制级分析(CFF、函数 diff)可用,但锚点必须在新副本上重推、不套用真机基线地址;wire 协议对拍仍以真机为准,镜像版不作协议结论依据。
 
 拿到 APK 后先解包 libs,与基线版本的产物比对:
 
@@ -38,7 +38,7 @@ sha256sum apk_new/lib/arm64-v8a/*.so
  └─ ③ 更新仓库:tables.json / fixtures / docs / 基线,跑回归
 ```
 
-**① so 指纹**:两个关键 so 的 SHA-256 与基线相同即整批沿用;不同则进入 ②。可进一步用 Ghidra/Bindiff 做函数级 diff,量化改动范围,决定走哪一档。
+**① so 指纹**:两个关键 so 的 SHA-256 与基线相同即整批沿用;不同则进入 ②。可进一步用 Ghidra/Bindiff 做函数级 diff,量化改动范围,决定走哪一档;libtiny 一族需要清理 CFF 时,直接用 [../tools/cff/](../tools/cff/README.md) 工具链(P-code 静态分析 → 轨迹引导发射 → 差分矩阵),经验与每版本参数清单见 [cff-pcode-958-evaluation.md](cff-pcode-958-evaluation.md)。
 
 **② 协议层对拍**(版本无关的核心标尺):在新牌设备上抓一次真实请求,取其 shield 头与请求要素,用本仓库离线重算:
 
@@ -63,8 +63,9 @@ python3 -m algorithm shield \
 
 | 项 | 位置 | 失效方式 | 复验方法 |
 |---|---|---|---|
-| 混淆名映射* `wne.f` 注觏。`had.p`/�rjc.f.i` 等)| [api-endpoint-inventory.md](api-endpoint-inventory.md), [06-x-mini-entry-chain.md](06-x-mini-entry-chain.md) | 每版必变 | jadx 打开新版 grep 注解路径 |
+| 混淆名映射(`wne.f`、`had.p`/`rjc.f.i` 等) | [api-endpoint-inventory.md](api-endpoint-inventory.md), [06-x-mini-entry-chain.md](06-x-mini-entry-chain.md) | 每版必变 | jadx 打开新版 grep 注解路径 |
 | so 内偏移(如 `libxyass+0x6887c`) | docs 各篇 | 每版必变 | trace 重新定位,偏移本身不影响算法结论 |
+| CFF 常量池(mov/movk 立即数) | libtiny 一族 | 每版全换(9.54↔9.58 仅 8/204 重叠),常量匹配式 patch 脚本跨版本必失效 | 用 [../tools/cff/](../tools/cff/) 的 P-code 语义路线,不匹配常量 |
 | 轮常量 [tables.json](../algorithm/shield/tables.json) | shield 层 | 仅 B 档变 | 对拍即知 |
 | Frida hook 点 | [lua-script-capture.md](lua-script-capture.md) 等 | 混淆名变化连带失效 | 按新混淆名重挂 |
 | wire 协议形态 | docs 核心结论 | 风控兼容旧客户端,极少变 | ② 的一请求对拍 |

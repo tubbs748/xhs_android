@@ -1,0 +1,97 @@
+{
+  "so": "/var/lib/openbot/OpenBot/Shared/xhs_libtiny_pcode/libtiny_9.58.0_apkpure.so",
+  "base": "0x400000",
+  "entry": "0x19aefc",
+  "return": "0x10006",
+  "aborted": false,
+  "abort_reason": null,
+  "stack_chk_fail": false,
+  "registrations": [
+    {
+      "class_ptr": 536870976,
+      "methods": [
+        {
+          "name": "a",
+          "signature": "(I[Ljava/lang/Object;)Ljava/lang/Object;",
+          "fnPtr": 5680872,
+          "fnOffset": 1486568
+        }
+      ]
+    }
+  ],
+  "jni_calls": [
+    {
+      "vm_index": 6,
+      "args": [
+        "0x20000018",
+        "0x7f001fef68",
+        "0x10006",
+        "0x0"
+      ],
+      "GetEnv": "ret=0x0"
+    },
+    {
+      "index": 219,
+      "args": [
+        "0x20000010",
+        "0x7f001fef70",
+        "0x10006",
+        "0x0"
+      ],
+      "GetJavaVM": "out=0x7f001fef70"
+    },
+    {
+      "index": 6,
+      "args": [
+        "0x20000010",
+        "0x10001000",
+        "0xb61000",
+        "0x54cd74"
+      ],
+      "FindClass": "com/xingin/tiny/internal/t"
+    },
+    {
+      "index": 215,
+      "args": [
+        "0x20000010",
+        "0x20000040",
+        "0x7f001fef78",
+        "0x1"
+      ],
+      "RegisterNatives": {
+        "count": 1,
+        "methods": [
+          {
+            "name": "a",
+            "signature": "(I[Ljava/lang/Object;)Ljava/lang/Object;",
+            "fnPtr": 5680872,
+            "fnOffset": 1486568
+          }
+        ]
+      }
+    }
+  ],
+  "log_tail": [
+    "import pthread_mutex_lock(['0xbcfb28', '0x7f001fef70', '0x10006', '0x0']) = 0x0",
+    "unimplemented import syscall args=['0xb2', '0x7f001fef70', '0x10006', '0x0'] -> 0",
+    "import syscall(['0xb2', '0x7f001fef70', '0x10006', '0x0']) = 0x0",
+    "import pthread_mutex_unlock(['0xbcfb28', '0x7f001fef70', '0x10006', '0x0']) = 0x0",
+    "import malloc(['0x1b', '0x7f001fef70', '0x10006', '0x0']) = 0x10001000",
+    "import pthread_mutex_lock(['0xbcfb28', '0x1a', '0xb61000', '0x54cd74']) = 0x0",
+    "import pthread_mutex_unlock(['0xbcfb28', '0x1a', '0xb61000', '0x54cd74']) = 0x0",
+    "import pthread_mutex_lock(['0xbcfb28', '0x10001000', '0xb61000', '0x54cd74']) = 0x0",
+    "unimplemented import syscall args=['0xb2', '0x10001000', '0xb61000', '0x54cd74'] -> 0",
+    "import syscall(['0xb2', '0x10001000', '0xb61000', '0x54cd74']) = 0x0",
+    "import pthread_mutex_unlock(['0xbcfb28', '0x10001000', '0xb61000', '0x54cd74']) = 0x0",
+    "import malloc(['0x2', '0x10001000', '0xb61000', '0x54cd74']) = 0x10001030",
+    "import pthread_mutex_lock(['0xbcfb28', '0x1', '0xb61000', '0xb61000']) = 0x0",
+    "import pthread_mutex_unlock(['0xbcfb28', '0x1', '0xb61000', '0xb61000']) = 0x0",
+    "import pthread_mutex_lock(['0xbcfb28', '0x1', '0xb61000', '0xb61000']) = 0x0",
+    "unimplemented import syscall args=['0xb2', '0x1', '0xb61000', '0xb61000'] -> 0",
+    "import syscall(['0xb2', '0x1', '0xb61000', '0xb61000']) = 0x0",
+    "import pthread_mutex_unlock(['0xbcfb28', '0x1', '0xb61000', '0xb61000']) = 0x0",
+    "import malloc(['0x29', '0x1', '0xb61000', '0xb61000']) = 0x10001050",
+    "import pthread_mutex_lock(['0xbcfb28', '0x28', '0xb62000', '0x59db68']) = 0x0",
+    "import pthread_mutex_unlock(['0xbcfb28', '0x28', '0xb62000', '0x59db68']) = 0x0"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "so": "/var/lib/openbot/OpenBot/Shared/xhs_libtiny_pcode/libtiny_9.58.0_apkpure.so",
+  "entry": "0x19aefc",
+  "size": 3836,
+  "block_starts": 2,
+  "br_sites": 54,
+  "analysis_seconds": 0.8,
+  "solver_checks": 41,
+  "contexts": 70,
+  "nodes": 70,
+  "edges": 72,
+  "br_edges": 66,
+  "cond_br_edges": 0,
+  "ret_edges": 3,
+  "abort_edges": 0,
+  "cbr_edges": 0,
+  "cbr_fixed_edges": 3,
+  "refuse_edges": 0,
+  "refused_detail": [],
+  "emitted": {
+    "new_base": "0x2000000",
+    "rt_base": "0x400000",
+    "total_bytes": 3088,
+    "nodes": 70,
+    "new_entry": "0x2400000",
+    "entry_patch_word": "0x14899441"
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "combo": "success",
+    "run": "cold",
+    "match": true
+  },
+  {
+    "combo": "success",
+    "run": "hot",
+    "match": true
+  },
+  {
+    "combo": "getenv=-1",
+    "run": "cold",
+    "match": true
+  },
+  {
+    "combo": "getenv=-1",
+    "run": "hot",
+    "match": true
+  },
+  {
+    "combo": "getenv=-2",
+    "run": "cold",
+    "match": true
+  },
+  {
+    "combo": "getenv=-2",
+    "run": "hot",
+    "match": true
+  },
+  {
+    "combo": "getenv=+1",
+    "run": "cold",
+    "match": true
+  },
+  {
+    "combo": "getenv=+1",
+    "run": "hot",
+    "match": true
+  },
+  {
+    "combo": "findclass=NULL",
+    "run": "cold",
+    "match": true
+  },
+  {
+    "combo": "findclass=NULL",
+    "run": "hot",
+    "match": true
+  },
+  {
+    "combo": "registernatives=-1",
+    "run": "cold",
+    "match": true
+  },
+  {
+    "combo": "registernatives=-1",
+    "run": "hot",
+    "match": true
+  },
+  {
+    "combo": "registernatives=+1",
+    "run": "cold",
+    "match": true
+  },
+  {
+    "combo": "registernatives=+1",
+    "run": "hot",
+    "match": true
+  },
+  {
+    "combo": "registernatives=INT_MIN",
+    "run": "cold",
+    "match": true
+  },
+  {
+    "combo": "registernatives=INT_MIN",
+    "run": "hot",
+    "match": true
+  }
+]
