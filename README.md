@@ -83,6 +83,7 @@ python3 -m algorithm activate --help    # build 离线构造 / send 联网
 | | [api-homefeed-search-recon](docs/api-homefeed-search-recon.md) | homefeed/search 参数与单变量对照 |
 | 审计/过程 | [xiaomi-anonymous-registration-audit](docs/xiaomi-anonymous-registration-audit.md) | 对 LLM 生成实验脚本的审计与结论撤回 |
 | | [glm_experience](docs/glm_experience.md) | LLM 辅助分析的能力边界记录 |
+| 新版本分诊 | [new-version-triage](docs/new-version-triage.md) | 版本监控、分诊三步、三档判定、脆弱点清单 |
 
 ## 方法论约定
 
