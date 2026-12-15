@@ -71,12 +71,19 @@ def known_signal(now_ms: int) -> str:
 
 
 def search_notes_query(keyword: str, *, known_signal_str: str, geo: str = GEO_PLAIN,
-                       page: str = "1", page_size: str = "20") -> str:
-    """v10/search/notes; param set/order from the app's search request builder."""
+                       page: str = "1", page_size: str = "20", sort: str = "general",
+                       search_id: str | None = None,
+                       session_id: str | None = None) -> str:
+    """v10/search/notes; param set/order from the app's search request builder.
+
+    One query session (one search_id/session_id) spans all its pages, as in the
+    app's pager; pass the same pair across page calls to keep that shape.
+    """
     q = [
-        ("keyword", keyword), ("filters", ""), ("sort", "general"),
+        ("keyword", keyword), ("filters", ""), ("sort", sort),
         ("page", page), ("page_size", page_size), ("source", ""),
-        ("search_id", uuid.uuid4().hex), ("session_id", f"{uuid.uuid4().hex}-000"),
+        ("search_id", search_id or uuid.uuid4().hex),
+        ("session_id", session_id or f"{uuid.uuid4().hex}-000"),
         ("api_extra", ""), ("page_pos", "0"), ("ext_params", ""),
         ("pin_note_id", ""), ("allow_rewrite", "0"), ("geo", geo),
         ("loaded_ad", ""), ("query_extra_info", ""), ("rec_extra_params", ""),

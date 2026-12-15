@@ -154,11 +154,15 @@ class EdithClient:
     # per-endpoint status of each path.
 
     def search_notes(self, keyword: str, telemetry, *, geo=P.GEO_PLAIN,
-                     known_signal_str=None, page="1", page_size="20") -> dict:
+                     known_signal_str=None, page="1", page_size="20",
+                     sort="general", search_id=None, session_id=None) -> dict:
         ks = known_signal_str or P.known_signal(int(self.clock() * 1000))
         return self.fetch(P.PATH_SEARCH_NOTES,
                           P.search_notes_query(keyword, known_signal_str=ks,
-                                               geo=geo, page=page, page_size=page_size),
+                                               geo=geo, page=page,
+                                               page_size=page_size, sort=sort,
+                                               search_id=search_id,
+                                               session_id=session_id),
                           telemetry)
 
     def search_videos(self, keyword: str, telemetry, *, geo=P.GEO_PLAIN,
