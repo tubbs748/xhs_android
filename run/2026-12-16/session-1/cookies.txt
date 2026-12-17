@@ -1,0 +1,6 @@
+# Netscape HTTP Cookie File
+# http://curl.haxx.se/rfc/cookie_spec.html
+# This is a generated file!  Do not edit.
+
+edith.xiaohongshu.com	FALSE	/	FALSE	1797393610	acw_tc	0a4ad41017973918105653220e7503ab13f878172682c75737c557b83baf6a
+as.xiaohongshu.com	FALSE	/	FALSE	1797393611	acw_tc	0a51749b17973918112487824ed7e3f8fb98bd96e58c65d3e34551f81f3232

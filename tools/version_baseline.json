@@ -3,8 +3,18 @@
   "analyzed_version": "9.54.0",
   "analyzed_build": 9540805,
   "analyzed_note": "docs/ 与 algorithm/ 的分析基线版本(见 README);仅作参考,监控比对用 last_seen_play_version",
-  "last_seen_play_version": "9.58.0",
-  "play_last_updated": "2026-12-11",
-  "first_seen": "2026-12-14T03:40:00",
-  "last_checked": "2026-12-15T01:30:11"
+  "last_seen_play_version": "9.59.0",
+  "play_last_updated": "2026-12-14",
+  "triage": {
+    "9.59.0": {
+      "date": "2026-12-17",
+      "verdict": "A",
+      "risk_libs": "libxyass/libtiny/libtinyd/libunicore 等逐字节一致(v7a-vs-v7a); libturingmfa 及腾讯KYC全家桶移除",
+      "dex": "域名/头/IP池/核心端点零变化; 业务面端点+20/-5",
+      "evidence": "docs/api-diff-959.md",
+      "caveat": "APKPure 9.59 仅上架 v7a 变体, arm64 上架后需指纹复核 libargus/libxyass"
+    }
+  },
+  "first_seen": "2026-12-17T01:30:14",
+  "last_checked": "2026-12-17T01:30:14"
 }
