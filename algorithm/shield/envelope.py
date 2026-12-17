@@ -7,6 +7,7 @@ See docs/shield-algorithm.md for byte layout, input coverage and native tests.
 import base64
 import struct
 
+from .. import versions
 from ..crypto.rc4 import rc4 as _rc4
 from .digest import shield_digest
 from .storage import load_hmac_key
@@ -49,7 +50,7 @@ def pack_payload(
     device_id: str,
     timestamp_ms: int,
     time_offset_ms: int,
-    app_id: int = 0xECFAAF01,
+    app_id: int = versions.CLIENT_APP_ID_INT,
 ) -> bytes:
     """Observed mode=4, caller flag=1 path. Timestamp is unadjusted wall time."""
     if len(digest) != 16:
@@ -99,7 +100,7 @@ def shield(
     device_id: str,
     timestamp_ms: int,
     time_offset_ms: int,
-    app_id: int = 0xECFAAF01,
+    app_id: int = versions.CLIENT_APP_ID_INT,
 ) -> str:
     return encode_payload(
         pack_payload(
@@ -121,7 +122,7 @@ def shield_from_xml(
     device_id: str,
     timestamp_ms: int,
     time_offset_ms: int,
-    app_id: int = 0xECFAAF01,
+    app_id: int = versions.CLIENT_APP_ID_INT,
     token: str = "main",
 ) -> str:
     """Complete offline pipeline: stored main_hmac -> key -> shield header."""

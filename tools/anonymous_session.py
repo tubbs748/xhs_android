@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from algorithm.activate import ActivateClient
 from algorithm.activate.params import FIELDS
+from algorithm import versions
 from algorithm.crypto.x25519 import x25519
 from algorithm.identity import Identity
 from algorithm.shield import encode_payload, get_request_message, shield
@@ -48,8 +49,9 @@ PATH_COLD_START = "/api/sns/v1/system/cold_start_config"
 PATH_REGISTER = "/api/v1/register/android"
 PATH_PROFILE = "/api/v1/profile/android"
 
-BUILD = "9540805"
-APP_ID = "ECFAAF01"
+BUILD = versions.CLIENT_BUILD
+APP_ID = versions.CLIENT_APP_ID
+VERSION_NAME = versions.CLIENT_VERSION_NAME
 JAR = CookieJar()  # one cookie jar across the whole launch, as in the app
 # Pixel 4 (flame) template from the documented real captures; one consistent
 # device series across register/profile/mua/UA (x303-generator.md §8 D3b).
@@ -74,7 +76,7 @@ DEVICE = {
                  "u_3cKoxPJtnHXIViM4DLeg==/base.apk"),
 }
 USER_AGENT = ("Mozilla/5.0 (Linux; U; Android 13; Pixel 4 Build/TP1A.220624.014) "
-              "App/9.54.0 com.xingin.xhs")
+              f"App/{VERSION_NAME} com.xingin.xhs")
 NETWORK = {"bandwidth": "4625092.0",
            "type": "MiddleSpeed-LowLatency-LowLoss-HighStable"}
 X97 = ('{"d1":"130|131|420|421","d11":"7|8|9","d12":"","d13":"","d18":"1",'
@@ -125,7 +127,7 @@ def shield_mode0(*, build, device_id, timestamp_ms, time_offset_ms=0):
 def common_params(*, device_uuid, did, sid, gid, launch_id, now_s):
     """35-key xy-common-params (mud/e.java), unescaped; urlencode at the edge."""
     return {
-        "platform": "android", "versionName": "9.54.0",
+        "platform": "android", "versionName": VERSION_NAME,
         "channel": DEVICE["channel"], "origin_channel": DEVICE["channel"],
         "lang": "zh-CN", "deviceId": device_uuid, "fid": "",
         "project_id": "ecfaaf01", "app_id": APP_ID, "build": BUILD,
@@ -144,7 +146,7 @@ def mua_payload(identity, launch, *, gid, boot_ms, now_ms):
     """96-field x-mini-mua B segment: documented template + pinned identity."""
     p = identity.profile
     return identity.apply({
-        "x0": "com.xingin.xhs", "x1": "9.54.0", "x2": int(BUILD),
+        "x0": "com.xingin.xhs", "x1": VERSION_NAME, "x2": int(BUILD),
         "x3": now_ms - 86400000 * 30, "x4": boot_ms - 60000,
         "x5": DEVICE["channel"], "x6": boot_ms - 400000, "x7": DEVICE["soc"],
         "x8": 1657588961000, "x9": DEVICE["build_id"],
@@ -489,7 +491,7 @@ def profile_payload(identity):
     now_ms = int(time.time() * 1000)
     d = register_payload(identity)
     d.update({
-        "x0": "com.xingin.xhs", "x1": "9.54.0", "x2": int(BUILD),
+        "x0": "com.xingin.xhs", "x1": VERSION_NAME, "x2": int(BUILD),
         "x3": now_ms - 86400000 * 30, "x4": now_ms - 3600000,
         "x5": DEVICE["channel"], "x7": DEVICE["soc"], "x8": 1657588961000,
         "x9": DEVICE["build_id"], "x10": DEVICE["fingerprint"],

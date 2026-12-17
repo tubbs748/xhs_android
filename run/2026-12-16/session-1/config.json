@@ -1,0 +1,22 @@
+{
+ "common": {
+  "deviceId": "2e08e45f-06b2-4cf3-a488-0455412057ce",
+  "did": "24beaa0eb64c7c31555016ea61da49da",
+  "sid": "session.1797391812130176366050",
+  "fid": "",
+  "gid": "7f482ea8543f577d6ae45af44105aa0816e7af69473590be777fd1f0",
+  "build": "9540805",
+  "app_id": "ECFAAF01",
+  "platform": "android"
+ },
+ "uniform_id": "000000000ccfb71506917d133484f9a7a7ad2cb6",
+ "user_agent": "Mozilla/5.0 (Linux; U; Android 13; Pixel 4 Build/TP1A.220624.014) App/9.54.0 com.xingin.xhs",
+ "network": {
+  "bandwidth": "4625092.0",
+  "type": "MiddleSpeed-LowLatency-LowLoss-HighStable"
+ },
+ "uid": "6b2205c4000000003301f082",
+ "prefs": "run/2026-12-16/session-1/s.xml",
+ "cookies": "run/2026-12-16/session-1/cookies.txt",
+ "created_at": "2026-12-16 03:30:12"
+}

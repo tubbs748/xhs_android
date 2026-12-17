@@ -1,0 +1,29 @@
+{
+ "device_uuid": "0ff99efe-b866-447c-b897-4faa039f2682",
+ "did": "6c05ca368a3720790ef89c95e4a678d6",
+ "steps": {
+  "bootstrap": {
+   "status": 406,
+   "challenge": true,
+   "retry_status": 200,
+   "ok": true
+  },
+  "register": {
+   "status": 200,
+   "code": null,
+   "gid": true
+  },
+  "profile": {
+   "status": 200,
+   "code": null,
+   "uniform_id": true
+  },
+  "activate": {
+   "ok": true,
+   "attempts": 1,
+   "code": 0,
+   "message": ""
+  }
+ },
+ "exit": 0
+}

@@ -10,6 +10,8 @@ import secrets
 import zlib
 from dataclasses import dataclass
 
+from .. import versions
+
 from ..crypto.aes import cbc_encrypt
 from ..crypto.x25519 import x25519
 
@@ -68,7 +70,7 @@ class Session:
         uniform_id: str,
         stats: dict | None,
         *,
-        app_id: str = "ECFAAF01",
+        app_id: str = versions.CLIENT_APP_ID,
         platform: str = "a",
         version: str = "2.10.5",
     ) -> str:

@@ -7,6 +7,7 @@ import secrets
 import time
 from urllib.parse import urlencode
 
+from .. import versions
 from ..crypto.x25519 import x25519
 from ..shield import get_request_message, load_hmac_key, shield
 from ..shield.storage import decode_main_hmac
@@ -87,8 +88,8 @@ class ActivateClient:
             raise ValueError(
                 "common requires unencoded identity/build strings, including sid (may be empty)"
             )
-        if (c["platform"], c["build"], c["app_id"]) != ("android", "9540805", "ECFAAF01"):
-            raise ValueError("supported build: Android 9540805 / ECFAAF01")
+        if (c["platform"], c["build"], c["app_id"]) != ("android", versions.CLIENT_BUILD, versions.CLIENT_APP_ID):
+            raise ValueError(f"supported build: Android {versions.CLIENT_BUILD} / {versions.CLIENT_APP_ID}")
         if (
             not all(c[k] for k in ("deviceId", "did", "gid"))
             or not isinstance(config["uniform_id"], str)

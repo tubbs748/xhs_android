@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from .activate import ActivateClient
+from . import versions
 from .apis import EdithClient
 from .apis import params as edith_params
 from .homefeed import HomefeedClient
@@ -305,7 +306,8 @@ def build_parser() -> argparse.ArgumentParser:
     shield.add_argument("--build", required=True)
     shield.add_argument("--timestamp-ms", type=int, required=True)
     shield.add_argument("--time-offset-ms", type=int, required=True)
-    shield.add_argument("--app-id", type=lambda value: int(value, 0), default=0xECFAAF01)
+    shield.add_argument("--app-id", type=lambda value: int(value, 0),
+                        default=versions.CLIENT_APP_ID_INT)
     shield.add_argument("--token", default="main")
     shield.set_defaults(run=_shield)
     return parser

@@ -7,6 +7,7 @@ Pass captured JSON bytes when exact native serialization must be preserved.
 import base64
 import zlib
 
+from .. import versions
 from ..crypto.aes import cbc_encrypt
 from .mua import Session, json_bytes
 
@@ -26,7 +27,7 @@ def encode_register_session(
     extra: dict | None = None,
     gid: str = "",
     uniform_id: str | None = None,
-    app_id: str = "ECFAAF01",
+    app_id: str = versions.CLIENT_APP_ID,
     platform: str = "a",
     version: str = "2.10.5",
 ) -> bytes:

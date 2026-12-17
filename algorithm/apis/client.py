@@ -14,6 +14,7 @@ import uuid
 from urllib.parse import urlencode
 
 from ..shield import get_request_message, load_hmac_key, shield
+from .. import versions
 from ..xmini import Session, permutations, x_mini_s1, x_mini_sig
 from . import params as P
 from .transport import EdithTransport
@@ -46,10 +47,11 @@ class EdithClient:
             )
         if (
             common["platform"] != "android"
-            or common["build"] != "9540805"
-            or common["app_id"] != "ECFAAF01"
+            or common["build"] != versions.CLIENT_BUILD
+            or common["app_id"] != versions.CLIENT_APP_ID
         ):
-            raise ValueError("this implementation is verified for Android build 9540805 / ECFAAF01")
+            raise ValueError("this implementation is verified for Android build "
+                             f"{versions.CLIENT_BUILD} / {versions.CLIENT_APP_ID}")
         if not common["gid"] or not self.profile["uniform_id"]:
             raise ValueError("gid and uniform_id must come from device registration/cache")
         if set(self.profile["network"]) != {"bandwidth", "type"}:
