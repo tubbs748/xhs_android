@@ -184,4 +184,4 @@ cython_debug/
 .DS_Store
 
 # RE analysis intermediates (APK dumps, decompiled output, frida scripts results, etc.)
-artifacts/
+artifacts/run/
