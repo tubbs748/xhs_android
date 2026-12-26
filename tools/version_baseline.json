@@ -3,8 +3,8 @@
   "analyzed_version": "9.54.0",
   "analyzed_build": 9540805,
   "analyzed_note": "docs/ 与 algorithm/ 的分析基线版本(见 README);仅作参考,监控比对用 last_seen_play_version",
-  "last_seen_play_version": "9.59.0",
-  "play_last_updated": "2026-12-14",
+  "last_seen_play_version": "9.60.2",
+  "play_last_updated": "2026-12-25",
   "triage": {
     "9.59.0": {
       "date": "2026-12-17",
@@ -13,8 +13,16 @@
       "dex": "域名/头/IP池/核心端点零变化; 业务面端点+20/-5",
       "evidence": "docs/api-diff-959.md",
       "caveat": "APKPure 9.59 仅上架 v7a 变体, arm64 上架后需指纹复核 libargus/libxyass"
+    },
+    "9.60.2": {
+      "date": "2026-12-26",
+      "verdict": "A",
+      "risk_libs": "libxyass 逐字节一致(v7a 62f26e86; arm64 11d3a8fc==9.54基线, 9.59遗留复核闭合); libtiny/libtinyd/libunicore 重建(unicore CI路径0→1, 推定例行); libpag/libffavc 移除(腾讯退场)",
+      "dex": "域名/IP池/核心端点零变化; 业务面端点+7/-0; 新业务头xy-luma; beacon.qq.com上报移除",
+      "evidence": "docs/api-diff-960.md",
+      "caveat": "x-mini 结论推定沿用, libtiny 重建设有离线对拍证明, 建议真机抓一包复核输出形状; libargus arm64 首拍指纹 340b3dca 已记录"
     }
   },
-  "first_seen": "2026-12-17T01:30:14",
-  "last_checked": "2026-12-17T01:30:14"
+  "first_seen": "2026-12-26T01:30:16",
+  "last_checked": "2026-12-26T01:30:16"
 }
