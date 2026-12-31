@@ -34,13 +34,14 @@ class HomefeedClient:
             raise ValueError(
                 "common requires device identity, build and app_id as unescaped strings"
             )
+        supported_builds = {b for _, b in versions.SUPPORTED_PAIRS}
         if (
             common["platform"] != "android"
-            or common["build"] != versions.CLIENT_BUILD
+            or common["build"] not in supported_builds
             or common["app_id"] != versions.CLIENT_APP_ID
         ):
-            raise ValueError("this implementation is verified for Android build "
-                             f"{versions.CLIENT_BUILD} / {versions.CLIENT_APP_ID}")
+            raise ValueError("this implementation is verified for Android builds "
+                             f"{sorted(supported_builds)} / {versions.CLIENT_APP_ID}")
         if not common["gid"] or not self.profile["uniform_id"]:
             raise ValueError("gid and uniform_id must come from device registration/cache")
         if not isinstance(self.profile["known_signal"], dict):

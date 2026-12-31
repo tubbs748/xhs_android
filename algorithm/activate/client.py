@@ -88,8 +88,9 @@ class ActivateClient:
             raise ValueError(
                 "common requires unencoded identity/build strings, including sid (may be empty)"
             )
-        if (c["platform"], c["build"], c["app_id"]) != ("android", versions.CLIENT_BUILD, versions.CLIENT_APP_ID):
-            raise ValueError(f"supported build: Android {versions.CLIENT_BUILD} / {versions.CLIENT_APP_ID}")
+        supported_builds = {b for _, b in versions.SUPPORTED_PAIRS}
+        if (c["platform"], c["app_id"]) != ("android", versions.CLIENT_APP_ID) or c["build"] not in supported_builds:
+            raise ValueError(f"supported build: Android {sorted(supported_builds)} / {versions.CLIENT_APP_ID}")
         if (
             not all(c[k] for k in ("deviceId", "did", "gid"))
             or not isinstance(config["uniform_id"], str)
