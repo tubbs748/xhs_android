@@ -3,8 +3,8 @@
   "analyzed_version": "9.54.0",
   "analyzed_build": 9540805,
   "analyzed_note": "docs/ 与 algorithm/ 的分析基线版本(见 README);仅作参考,监控比对用 last_seen_play_version",
-  "last_seen_play_version": "9.60.2",
-  "play_last_updated": "2026-12-25",
+  "last_seen_play_version": "9.61.0",
+  "play_last_updated": "2026-12-29",
   "triage": {
     "9.59.0": {
       "date": "2026-12-17",
@@ -21,8 +21,16 @@
       "dex": "域名/IP池/核心端点零变化; 业务面端点+7/-0; 新业务头xy-luma; beacon.qq.com上报移除",
       "evidence": "docs/api-diff-960.md",
       "caveat": "x-mini 结论推定沿用, libtiny 重建设有离线对拍证明, 建议真机抓一包复核输出形状; libargus arm64 首拍指纹 340b3dca 已记录"
+    },
+    "9.61.0": {
+      "date": "2026-12-31",
+      "verdict": "A",
+      "risk_libs": "libxyass arm64 三连逐字节一致(11d3a8fc==9.54基线); libtiny/libtinyd 连续第三版重建(+4.5KB/-6.3KB, 串池纯代码字节, 推定例行); 对抗面(securebase/SystemHealer/capahook/xdl/shadowhook/argus)全一致",
+      "dex": "域名/IP池(8/8)/核心端点(13/13+activate)零变化; 业务面端点+71/-0(mp/red小程序开放平台+red_app创作者AI平台+ai-cover); 头池+x-mini-sig/gid/mua/x-b3-traceid/xy-platform-info(Java侧新容器引用, shield类面26==26未动); 音CDN+2域",
+      "evidence": "docs/api-diff-961.md",
+      "caveat": "APKPure 9.61.0 仅arm64变体(vc=9610905), native对拍为arm64-vs-arm64(9602903基线), v7a上架后需复核; x-mini 保持推定沿用(真机抓包复核仍未闭合); FluxKit(libfluxcore) 为AI生成UI业务组件非风控"
     }
   },
-  "first_seen": "2026-12-26T01:30:16",
-  "last_checked": "2026-12-26T01:30:16"
+  "first_seen": "2026-12-31T01:30:12",
+  "last_checked": "2026-12-31T01:30:12"
 }
