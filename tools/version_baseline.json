@@ -28,7 +28,7 @@
       "risk_libs": "libxyass arm64 三连逐字节一致(11d3a8fc==9.54基线); libtiny/libtinyd 连续第三版重建(+4.5KB/-6.3KB, 串池纯代码字节, 推定例行); 对抗面(securebase/SystemHealer/capahook/xdl/shadowhook/argus)全一致",
       "dex": "域名/IP池(8/8)/核心端点(13/13+activate)零变化; 业务面端点+71/-0(mp/red小程序开放平台+red_app创作者AI平台+ai-cover); 头池+x-mini-sig/gid/mua/x-b3-traceid/xy-platform-info(Java侧新容器引用, shield类面26==26未动); 音CDN+2域",
       "evidence": "docs/api-diff-961.md",
-      "caveat": "APKPure 9.61.0 仅arm64变体(vc=9610905), native对拍为arm64-vs-arm64(9602903基线), v7a上架后需复核; x-mini 保持推定沿用(真机抓包复核仍未闭合); FluxKit(libfluxcore) 为AI生成UI业务组件非风控"
+      "caveat": "APKPure 9.61.0 仅arm64变体(vc=9610905), native对拍为arm64-vs-arm64(9602903基线), v7a上架后需复核; FluxKit(libfluxcore) 为AI生成UI业务组件非风控; x-mini 待决项降级为例行验证(2026-12-31 libtiny三版重建深分析: __p__ Lua载荷/端点/检测串面跨9.54-9.61.0逐字节冻结, 9.60.2新增1标记串sdsw*+消费代码, 真机抓包不再是必要项; 见 docs/libtiny-rebuild-deepdive-959-961.md 与 tools/libtiny_emu/, 下版分诊加跑 init_emu 对拍 __p__ sha)"
     }
   },
   "first_seen": "2026-12-31T01:30:12",
