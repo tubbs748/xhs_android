@@ -72,8 +72,12 @@ class Session:
         *,
         app_id: str = versions.CLIENT_APP_ID,
         platform: str = "a",
-        version: str = "2.10.5",
+        version: str | None = None,
     ) -> str:
+        # Resolve at call time so tests can patch versions.TINY_SDK_VERSION for
+        # fixture vectors captured under older Tiny SDK builds.
+        if version is None:
+            version = versions.TINY_SDK_VERSION
         metadata = {
             "a": app_id,
             "c": counter,

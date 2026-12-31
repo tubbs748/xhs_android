@@ -46,6 +46,7 @@ class MiniGidTests(unittest.TestCase):
             extra=m["e"],
             gid=m["g"],
             uniform_id=m["u"],
+            version="2.10.5",  # fixture captured on 9.54.0-era Tiny SDK
         )
         self.assertEqual(body, v["request_json"].encode())
 

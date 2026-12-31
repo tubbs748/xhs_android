@@ -43,6 +43,14 @@ CLIENT_BUILD = "9610905"
 CLIENT_APP_ID = "ECFAAF01"
 CLIENT_APP_ID_INT = 0xECFAAF01
 
+# Tiny SDK (libtiny) version string carried in every x-mini-mua A segment ("v").
+# Source: per-version libtiny heap string sets decoded by tools/libtiny_emu
+# (init_emu), 2026-12-31. NOTE: the wire-verified 9.54.0-era pair was
+# (v=2.10.5, app 9.54.0); APKPure channel builds differ from device builds
+# (9.54.0 APKPure decrypts 2.10.4). Bumped together with the 2026-12-31
+# declared-version bump so the mua does not contradict the declared app build.
+TINY_SDK_VERSION = "2.10.14"
+
 # Wire-proven or statically-verified (version, build) pairs; EdithClient etc.
 # validate against the declared pair.
 SUPPORTED_PAIRS = {

@@ -34,7 +34,8 @@ class MiniMuaTests(unittest.TestCase):
             bytes.fromhex(m["k"]), bytes.fromhex(v["key"] + v["iv"]), bytes.fromhex(m["s"])
         )
         self.assertEqual(
-            session.encode(v["payload_json"].encode(), m["c"], m["u"], m["t"]), v["mua"]
+            session.encode(v["payload_json"].encode(), m["c"], m["u"], m["t"],
+                           version="2.10.5"), v["mua"]  # 9.54.0-era fixture
         )
 
     def test_native_x25519_vectors(self):

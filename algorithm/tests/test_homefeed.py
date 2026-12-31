@@ -29,6 +29,7 @@ class HomefeedTests(unittest.TestCase):
             patch("algorithm.homefeed.client.Session.create", return_value=session),
             patch("uuid.uuid4", return_value=uuid.UUID(int=1)),
             patch("secrets.token_hex", side_effect=lambda n: "ab" * n),
+            patch("algorithm.versions.TINY_SDK_VERSION", "2.10.5"),  # golden captured on 9.54.0
         ):
             client = HomefeedClient(
                 golden["profile"],

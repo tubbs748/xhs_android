@@ -29,7 +29,7 @@ def encode_register_session(
     uniform_id: str | None = None,
     app_id: str = versions.CLIENT_APP_ID,
     platform: str = "a",
-    version: str = "2.10.5",
+    version: str = versions.TINY_SDK_VERSION,
 ) -> bytes:
     """Use the same X25519 session as mua; callers supply runtime metadata.
 

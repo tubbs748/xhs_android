@@ -187,7 +187,7 @@ def mua_header(session, *, counter, uniform_id, payload):
     return encode_mua(
         {"a": APP_ID, "c": counter, "k": session.public_key.hex(), "p": "a",
          "s": session.random_s.hex(),
-         **({"u": uniform_id} if uniform_id else {}), "v": "2.10.5"},
+         **({"u": uniform_id} if uniform_id else {}), "v": versions.TINY_SDK_VERSION},
         payload, session.shared_secret[:16], session.shared_secret[16:])
 
 
